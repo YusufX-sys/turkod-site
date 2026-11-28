@@ -23,7 +23,7 @@ export default defineConfig({
         { tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'WebSite', '@id': 'https://turkod.pages.dev/#website', name: 'TürKod', alternateName: ['TurKod', 'TürKod IDE'], url: 'https://turkod.pages.dev/', inLanguage: 'tr' },
+            { '@type': 'WebSite', '@id': 'https://turkod.pages.dev/#website', name: 'TürKod', alternateName: ['turkod.pages.dev', 'TürKod IDE', 'TurKod'], url: 'https://turkod.pages.dev/', inLanguage: 'tr' },
             { '@type': 'Organization', '@id': 'https://turkod.pages.dev/#organization', name: 'TürKod', url: 'https://turkod.pages.dev/', logo: 'https://turkod.pages.dev/icon-512.png', sameAs: ['https://github.com/YusufX-sys/turkod-ide'] },
           ],
         }) },
