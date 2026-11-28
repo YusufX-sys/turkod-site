@@ -18,12 +18,13 @@ export default defineConfig({
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' } },
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://turkod.pages.dev/icon-512.png' } },
+        { tag: 'meta', attrs: { property: 'og:site_name', content: 'TürKod IDE' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#070b16' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' } },
         { tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'WebSite', '@id': 'https://turkod.pages.dev/#website', name: 'TürKod', alternateName: ['turkod.pages.dev', 'TürKod IDE', 'TurKod'], url: 'https://turkod.pages.dev/', inLanguage: 'tr' },
+            { '@type': 'WebSite', '@id': 'https://turkod.pages.dev/#website', name: 'TürKod IDE', alternateName: ['turkod.pages.dev', 'TürKod', 'TurKod IDE'], url: 'https://turkod.pages.dev/', inLanguage: 'tr' },
             { '@type': 'Organization', '@id': 'https://turkod.pages.dev/#organization', name: 'TürKod', url: 'https://turkod.pages.dev/', logo: 'https://turkod.pages.dev/icon-512.png', sameAs: ['https://github.com/YusufX-sys/turkod-ide'] },
           ],
         }) },
