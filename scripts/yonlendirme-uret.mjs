@@ -6,7 +6,7 @@
 // gönderildiğinde Google eski sayfaları yeniden tarayıp yönlendirmeyi görür.
 //
 // Kullanım (önce `npm run build`):  node scripts/yonlendirme-uret.mjs dist yonlendirme
-import { readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const YENI = 'https://turkod.pages.dev';
@@ -64,4 +64,9 @@ ${eskiAdresler.map((adres) => `<url><loc>${adres}</loc></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(hedef, '.nojekyll'), '');
+// Google Search Console doğrulama dosyaları (google*.html): eski adresin de
+// Search Console'a mülk olarak eklenebilmesi için aynen kopyalanır.
+for (const ad of readdirSync(kaynak)) {
+  if (/^google[0-9a-f]+\.html$/.test(ad)) copyFileSync(join(kaynak, ad), join(hedef, ad));
+}
 console.log(`${eskiAdresler.length} yönlendirme sayfası ve sitemap.xml üretildi -> ${hedef}`);
